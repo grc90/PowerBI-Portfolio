@@ -13,16 +13,16 @@ Portfolio de proyectos de análisis de datos y Business Intelligence, centrado e
 
 ## Estado del portfolio / Portfolio status
 
-**ES** — El primer proyecto (Maven Market) está completo: pipeline de Power Query, modelo estrella, medidas DAX y un reporte de 4 páginas, todo versionado en formato PBIP y documentado. El segundo (Customer Churn) está en curso: brief, diccionario de datos, auditoría de calidad y preguntas de negocio documentados. Los otros dos son carpetas reservadas sin contenido aún.
+**ES** — El primer proyecto (Maven Market) está completo: pipeline de Power Query, modelo estrella, medidas DAX y un reporte de 4 páginas, todo versionado en formato PBIP y documentado. El segundo (Customer Churn) también está completo, con la misma estructura. Los otros dos son carpetas reservadas sin contenido aún.
 
-**EN** — The first project (Maven Market) is complete: Power Query pipeline, star schema model, DAX measures, and a 4-page report, all versioned in PBIP format and documented. The second (Customer Churn) is in progress: brief, data dictionary, data quality audit and business questions are documented. The other two are placeholder folders with no content yet.
+**EN** — The first project (Maven Market) is complete: Power Query pipeline, star schema model, DAX measures, and a 4-page report, all versioned in PBIP format and documented. The second (Customer Churn) is complete too, with the same structure. The other two are placeholder folders with no content yet.
 
 ## Proyectos / Projects
 
 | Proyecto | Carpeta | Estado | Notas |
 |---|---|---|---|
 | Maven Market | [`01_Maven_Market/`](./01_Maven_Market/) | ✅ Completo | Modelo estrella, medidas DAX y reporte de 4 páginas en PBIP, con documentación y conclusiones |
-| Customer Churn | [`02_Customer_Churn/`](./02_Customer_Churn/) | 🚧 En curso | Dataset IBM Telco (7,043 clientes); brief, diccionario, calidad de datos y preguntas de negocio listos |
+| Customer Churn | [`02_Customer_Churn/`](./02_Customer_Churn/) | ✅ Completo | Dataset IBM Telco (7,043 clientes); modelo, medidas DAX y reporte de 4 páginas en PBIP, con documentación y conclusiones |
 | Supply Chain | [`03_Supply_Chain/`](./03_Supply_Chain/) | 📁 Reservado | Carpeta creada, sin contenido aún |
 | Marketing Analytics | [`04_Marketing_Analytics/`](./04_Marketing_Analytics/) | 📁 Reservado | Carpeta creada, sin contenido aún |
 
@@ -71,11 +71,49 @@ Conclusiones completas en [`docs/09_conclusions.md`](./01_Maven_Market/docs/09_c
 - **Herramientas:** Power BI (Power Query, modelado, DAX, diseño de reportes), formato PBIP (modelo en TMDL + reporte en PBIR, versionable en git).
 - **Cómo visualizarlo:** Ver las capturas en [`01_Maven_Market/images/`](./01_Maven_Market/images/) o abrir `01_Maven_Market/powerbi/maven_market.pbip` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/). Detalle completo en el [README del proyecto](./01_Maven_Market/README.md).
 
+## 02 — Customer Churn
+
+- **Objetivo:** Analizar 7,043 clientes de una operadora de telecomunicaciones para encontrar dónde se concentra el churn, cuánto ingreso mensual se pierde y qué segmentos priorizar para retención.
+- **Fuente / atribución:** Dataset **Telco Customer Churn** de IBM (datos de muestra ficticios), publicado en [Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) por *blastchar*.
+- **Dataset:** 7,043 clientes × 21 columnas: demografía, antigüedad, servicios, contrato, facturación, cargos y `Churn`.
+- **Power Query:** Staging + capa de modelo, con la ruta del CSV en un parámetro y conversión de tipos con cultura `en-US`. Ver [`docs/06_power_query.md`](./02_Customer_Churn/docs/06_power_query.md).
+- **Modelo de datos:** `Dim_Customer`, `Fact_Services` (8 servicios despivotados) y `Dim_Service`. Ver [`docs/05_data_model.md`](./02_Customer_Churn/docs/05_data_model.md).
+- **Limpieza de datos:** 11 `TotalCharges` vacíos (clientes con antigüedad 0) a 0, `SeniorCitizen` normalizado a Yes/No. 7,043 filas retenidas, 0 eliminadas.
+- **Medidas DAX:** Ver [`docs/07_dax_measures.md`](./02_Customer_Churn/docs/07_dax_measures.md).
+- **Reporte (4 páginas):** Executive Summary, Contract & Billing, Services y Customer Profile & Tenure.
+
+**KPIs (total de la base, sin filtros):**
+
+| KPI | Valor |
+|---|---|
+| Clientes | 7,043 |
+| Tasa de churn | 26.54% |
+| MRR perdido | $139,131 (30.50% del total) |
+| Antigüedad promedio (se fueron vs se quedaron) | 18.0 vs 37.6 meses |
+
+**Hallazgos principales:**
+
+- Los contratos mes a mes concentran el 87% del MRR perdido; los clientes mes a mes en su primer año, el 49%.
+- La fibra óptica explica el 82% del MRR perdido y churnea más que DSL incluso con el mismo contrato y antigüedad.
+- El cheque electrónico churnea más que los otros métodos de pago dentro de cada tipo de contrato.
+- Seguridad online y soporte técnico van con mucho menos churn (≈15% vs ≈42%); el streaming no.
+
+**Key findings:**
+
+- Month-to-month contracts account for 87% of lost MRR; month-to-month customers in their first year, 49%.
+- Fiber optic accounts for 82% of lost MRR and churns more than DSL even with the same contract and tenure.
+- Electronic check churns more than the other payment methods within every contract type.
+- Online security and tech support go with much lower churn (≈15% vs ≈42%); streaming doesn't.
+
+Conclusiones completas en [`docs/09_conclusions.md`](./02_Customer_Churn/docs/09_conclusions.md) y limitaciones en [`docs/08_limitations.md`](./02_Customer_Churn/docs/08_limitations.md).
+
+- **Cómo visualizarlo:** Abrir `02_Customer_Churn/powerbi/customer_churn.pbip` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/). Detalle completo en el [README del proyecto](./02_Customer_Churn/README.md).
+
 ## Próximos proyectos / Upcoming projects
 
-`02_Customer_Churn` está en curso (ver su [README](./02_Customer_Churn/README.md)). `03_Supply_Chain` y `04_Marketing_Analytics` son carpetas reservadas para futuros proyectos. Aún no contienen archivos de trabajo, por lo que no se describe su alcance hasta tener contenido real.
+`03_Supply_Chain` y `04_Marketing_Analytics` son carpetas reservadas para futuros proyectos. Aún no contienen archivos de trabajo, por lo que no se describe su alcance hasta tener contenido real.
 
-*`02_Customer_Churn` is in progress (see its [README](./02_Customer_Churn/README.md)). `03_Supply_Chain` and `04_Marketing_Analytics` are placeholder folders for upcoming projects. They don't contain any working files yet, so their scope isn't described until there's real content to show.*
+*`03_Supply_Chain` and `04_Marketing_Analytics` are placeholder folders for upcoming projects. They don't contain any working files yet, so their scope isn't described until there's real content to show.*
 
 ## Skills
 
