@@ -84,7 +84,7 @@ Conclusiones completas en [`docs/09_conclusions.md`](./docs/09_conclusions.md) y
 
 ## Cómo abrirlo
 
-Abrir `powerbi/customer_churn.pbip` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/) y refrescar. La ruta del CSV está en el parámetro `RawDataPath`: si clonás el repo en otra carpeta, cambiala en *Transformar datos → Administrar parámetros* antes de refrescar.
+Abrir `powerbi/customer_churn.pbix` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/) y refrescar. La ruta del CSV está en el parámetro `RawDataPath`: si clonás el repo en otra carpeta, cambiala en *Transformar datos → Administrar parámetros* antes de refrescar.
 
 ## Estado
 

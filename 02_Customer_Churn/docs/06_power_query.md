@@ -1,6 +1,6 @@
 # Power Query Pipeline
 
-Same two-layer structure as in Maven Marketing: a staging layer that holds every data quality fix, and a model layer that reads from staging and shapes the tables. Every query below is complete M code. The PBIP in [`powerbi/`](../powerbi/) already contains exactly this code, plus the relationships, the sort-by columns and the measures from [`07_dax_measures.md`](07_dax_measures.md), so opening `customer_churn.pbip` and refreshing is enough. I keep the steps written out here anyway, so the model can be rebuilt by hand and every decision is visible.
+Same two-layer structure as in Maven Marketing: a staging layer that holds every data quality fix, and a model layer that reads from staging and shapes the tables. Every query below is complete M code. The report file in [`powerbi/`](../powerbi/) already contains exactly this code, plus the relationships, the sort-by columns and the measures from [`07_dax_measures.md`](07_dax_measures.md), so opening `customer_churn.pbix` and refreshing is enough. I keep the steps written out here anyway, so the model can be rebuilt by hand and every decision is visible.
 
 ## Architecture
 
@@ -251,4 +251,4 @@ Hide the `Placeholder` column once the first measure is added.
 
 2. **Sort by column:** `Tenure_Bucket` by `Tenure_Bucket_Sort`, `Charge_Bucket` by `Charge_Bucket_Sort`, `Contract` by `Contract_Sort`, `Service_Name` by `ServiceID`. Hide the sort columns and the foreign keys in the fact.
 3. **Turn off Auto date/time** (File → Options → Current file → Data load). There are no dates now, but this prevents hidden date tables if a date column is ever added.
-4. **Save as PBIP** in `powerbi/` (File → Save as → Power BI project), named `customer_churn.pbip`.
+4. **Save** in `powerbi/` as `customer_churn.pbix`.
