@@ -13,16 +13,16 @@ Portfolio de proyectos de análisis de datos y Business Intelligence, centrado e
 
 ## Estado del portfolio / Portfolio status
 
-**ES** — El primer proyecto (Maven Market) está completo: pipeline de Power Query, modelo estrella, medidas DAX y un reporte de 4 páginas, todo versionado en formato PBIP y documentado. Los demás proyectos son carpetas reservadas sin contenido aún.
+**ES** — El primer proyecto (Maven Market) está completo: pipeline de Power Query, modelo estrella, medidas DAX y un reporte de 4 páginas, todo versionado en formato PBIP y documentado. El segundo (Customer Churn) está en curso: brief, diccionario de datos, auditoría de calidad y preguntas de negocio documentados. Los otros dos son carpetas reservadas sin contenido aún.
 
-**EN** — The first project (Maven Market) is complete: Power Query pipeline, star schema model, DAX measures, and a 4-page report, all versioned in PBIP format and documented. The other projects are placeholder folders with no content yet.
+**EN** — The first project (Maven Market) is complete: Power Query pipeline, star schema model, DAX measures, and a 4-page report, all versioned in PBIP format and documented. The second (Customer Churn) is in progress: brief, data dictionary, data quality audit and business questions are documented. The other two are placeholder folders with no content yet.
 
 ## Proyectos / Projects
 
 | Proyecto | Carpeta | Estado | Notas |
 |---|---|---|---|
 | Maven Market | [`01_Maven_Market/`](./01_Maven_Market/) | ✅ Completo | Modelo estrella, medidas DAX y reporte de 4 páginas en PBIP, con documentación y conclusiones |
-| Customer Churn | [`02_Customer_Churn/`](./02_Customer_Churn/) | 📁 Reservado | Carpeta creada, sin contenido aún |
+| Customer Churn | [`02_Customer_Churn/`](./02_Customer_Churn/) | 🚧 En curso | Dataset IBM Telco (7,043 clientes); brief, diccionario, calidad de datos y preguntas de negocio listos |
 | Supply Chain | [`03_Supply_Chain/`](./03_Supply_Chain/) | 📁 Reservado | Carpeta creada, sin contenido aún |
 | Marketing Analytics | [`04_Marketing_Analytics/`](./04_Marketing_Analytics/) | 📁 Reservado | Carpeta creada, sin contenido aún |
 
@@ -73,9 +73,9 @@ Conclusiones completas en [`docs/09_conclusions.md`](./01_Maven_Market/docs/09_c
 
 ## Próximos proyectos / Upcoming projects
 
-`02_Customer_Churn`, `03_Supply_Chain` y `04_Marketing_Analytics` son carpetas reservadas para futuros proyectos. Aún no contienen archivos de trabajo, por lo que no se describe su alcance hasta tener contenido real.
+`02_Customer_Churn` está en curso (ver su [README](./02_Customer_Churn/README.md)). `03_Supply_Chain` y `04_Marketing_Analytics` son carpetas reservadas para futuros proyectos. Aún no contienen archivos de trabajo, por lo que no se describe su alcance hasta tener contenido real.
 
-*`02_Customer_Churn`, `03_Supply_Chain`, and `04_Marketing_Analytics` are placeholder folders for upcoming projects. They don't contain any working files yet, so their scope isn't described until there's real content to show.*
+*`02_Customer_Churn` is in progress (see its [README](./02_Customer_Churn/README.md)). `03_Supply_Chain` and `04_Marketing_Analytics` are placeholder folders for upcoming projects. They don't contain any working files yet, so their scope isn't described until there's real content to show.*
 
 ## Skills
 
