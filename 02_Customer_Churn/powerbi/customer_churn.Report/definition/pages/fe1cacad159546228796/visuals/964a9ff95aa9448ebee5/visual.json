@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "_Measures.Avg Tenure",
-              "nativeQueryRef": "Avg Tenure",
-              "displayName": "Avg tenure (months)"
+              "nativeQueryRef": "Avg Tenure"
             }
           ]
         }
