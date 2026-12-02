@@ -1,0 +1,93 @@
+table _Measures
+	lineageTag: 7eefa364-7fa3-434e-98fd-ba301a44c7e0
+
+	measure 'Customer Count' = COUNTROWS ( Dim_Customer )
+		formatString: #,0
+		lineageTag: 2b4eac29-ae2b-48bb-96a8-bb364d678a87
+
+	measure 'Churned Customers' = CALCULATE ( [Customer Count], Dim_Customer[Churn] = "Yes" )
+		formatString: #,0
+		lineageTag: d64128f2-4185-4723-807e-b4a2d5a6e2c5
+
+	measure 'Retained Customers' = CALCULATE ( [Customer Count], Dim_Customer[Churn] = "No" )
+		formatString: #,0
+		lineageTag: 0a1b1e06-ec4a-43a1-9357-591cbf78b315
+
+	measure 'Total MRR' = SUM ( Dim_Customer[MonthlyCharges] )
+		formatString: \$#,0
+		lineageTag: 5a63a274-5bfd-480d-85ec-a1020d45301c
+
+	measure 'MRR Lost' = CALCULATE ( [Total MRR], Dim_Customer[Churn] = "Yes" )
+		formatString: \$#,0
+		lineageTag: 6f518052-024a-4a26-8dbc-ef18a610e943
+
+	measure 'Churn Rate' = DIVIDE ( [Churned Customers], [Customer Count] )
+		formatString: 0.0%
+		lineageTag: 5b18a8bb-ffba-4867-8bb5-c4035fcf1ecf
+
+	measure '% MRR Lost' = DIVIDE ( [MRR Lost], [Total MRR] )
+		formatString: 0.0%
+		lineageTag: 6c935db9-c223-499b-a342-205dec5ab197
+
+	measure 'Avg Tenure' = AVERAGE ( Dim_Customer[Tenure] )
+		formatString: 0.0
+		lineageTag: 51351d8b-f64c-43c5-ab3e-c0779f2f5e3a
+
+	measure 'Avg Monthly Charge' = AVERAGE ( Dim_Customer[MonthlyCharges] )
+		formatString: \$#,0.00
+		lineageTag: d812acd6-3c7d-44b2-8e6f-8658fa5848b0
+
+	measure 'Service Customers' = COUNTROWS ( Fact_Services )
+		formatString: #,0
+		lineageTag: 5c629241-9bfc-4532-b508-dca8ae174ab6
+
+	measure 'Service Churned' = CALCULATE ( COUNTROWS ( Fact_Services ), Dim_Customer[Churn] = "Yes" )
+		formatString: #,0
+		lineageTag: 78a4927b-0f25-46f8-a29a-9e0add5e07ad
+
+	measure 'Service Churn Rate' = DIVIDE ( [Service Churned], [Service Customers] )
+		formatString: 0.0%
+		lineageTag: f01738f5-6c07-4286-8733-3726f5ce6442
+
+	measure Subscribers = CALCULATE ( [Service Customers], Fact_Services[Status] = "Yes" )
+		formatString: #,0
+		lineageTag: e9fdf07a-11eb-4852-9d79-d4e0adc33ffe
+
+	measure '% of Customers' =
+			DIVIDE (
+			    [Customer Count],
+			    CALCULATE ( [Customer Count], ALLSELECTED ( Dim_Customer ) )
+			)
+		formatString: 0.0%
+		lineageTag: 7d897693-321a-44ca-9d3d-16ef64cc8a60
+
+	measure '% of MRR Lost' =
+			DIVIDE (
+			    [MRR Lost],
+			    CALCULATE ( [MRR Lost], ALLSELECTED ( Dim_Customer ) )
+			)
+		formatString: 0.0%
+		lineageTag: a21a4cf8-1ef4-4d01-930e-708744cddbfe
+
+	measure 'Churn Rate vs Overall' = [Churn Rate] - CALCULATE ( [Churn Rate], ALLSELECTED ( Dim_Customer ) )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 0221c649-2990-4d75-9957-ee0431b1557a
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 92f34f73-c1de-406b-85b0-add7c7af804c
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

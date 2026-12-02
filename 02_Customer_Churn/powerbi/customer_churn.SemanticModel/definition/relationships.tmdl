@@ -1,0 +1,7 @@
+relationship f90773de-be19-4578-86d3-3702eb4a763c
+	fromColumn: Fact_Services.CustomerID
+	toColumn: Dim_Customer.CustomerID
+
+relationship 48cb7988-0b48-4a97-b063-7eb7b588a469
+	fromColumn: Fact_Services.ServiceID
+	toColumn: Dim_Service.ServiceID

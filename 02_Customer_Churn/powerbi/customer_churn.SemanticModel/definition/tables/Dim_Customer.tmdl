@@ -1,0 +1,250 @@
+table Dim_Customer
+	lineageTag: f0555a23-a1d3-444d-8e30-fa7bc704501d
+
+	column CustomerID
+		dataType: string
+		lineageTag: 3f24ad8b-7b6d-48ec-a98d-8d26616d6be4
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 73510ad4-bfe1-4b9b-bc98-599097ed3965
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeniorCitizen
+		dataType: string
+		lineageTag: 670a1f24-9992-4b19-8825-89d7f3f399a4
+		summarizeBy: none
+		sourceColumn: SeniorCitizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partner
+		dataType: string
+		lineageTag: 1b1b703b-7b9d-4ad4-9be0-7f9c7d6122ea
+		summarizeBy: none
+		sourceColumn: Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependents
+		dataType: string
+		lineageTag: 04819beb-b4b5-45dc-a3a6-1c01ab7ce037
+		summarizeBy: none
+		sourceColumn: Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: c3bd8273-bd14-4006-bc44-0d0745802f9c
+		summarizeBy: none
+		sourceColumn: Tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure_Bucket
+		dataType: string
+		lineageTag: d35c1250-2d21-4f2c-ae6d-90dda0a9d0cd
+		summarizeBy: none
+		sourceColumn: Tenure_Bucket
+		sortByColumn: Tenure_Bucket_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure_Bucket_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11815d12-19e2-436e-8da1-79c278bdad46
+		summarizeBy: none
+		sourceColumn: Tenure_Bucket_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhoneService
+		dataType: string
+		lineageTag: 096b5b3f-5368-453f-8975-51a6e8adea83
+		summarizeBy: none
+		sourceColumn: PhoneService
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternetService
+		dataType: string
+		lineageTag: 01c2f8ea-44c1-4242-977b-c418872a07d4
+		summarizeBy: none
+		sourceColumn: InternetService
+
+		annotation SummarizationSetBy = Automatic
+
+	column Num_Addons
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c9852f5-fd75-4235-98df-580adba5cef4
+		summarizeBy: none
+		sourceColumn: Num_Addons
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: 3b10c38c-1a37-4e1d-9bae-381407ceb907
+		summarizeBy: none
+		sourceColumn: Contract
+		sortByColumn: Contract_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bda80581-51a3-4932-ae98-009c0b112610
+		summarizeBy: none
+		sourceColumn: Contract_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaperlessBilling
+		dataType: string
+		lineageTag: 3344ef94-2837-4a4f-a769-3fd4655f9388
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: c6fb0445-520b-42df-b2b1-6a1811ffa821
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Type
+		dataType: string
+		lineageTag: db165b05-b396-42f9-a277-a57f107a0adb
+		summarizeBy: none
+		sourceColumn: Payment_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyCharges
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: e237f9aa-6e73-4e5d-a7c0-f6d57ae469a7
+		summarizeBy: sum
+		sourceColumn: MonthlyCharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column Charge_Bucket
+		dataType: string
+		lineageTag: 71846a71-09c9-47dd-b611-cbff5a534643
+		summarizeBy: none
+		sourceColumn: Charge_Bucket
+		sortByColumn: Charge_Bucket_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Charge_Bucket_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a59898b1-242b-410d-b774-6628e9ce4e57
+		summarizeBy: none
+		sourceColumn: Charge_Bucket_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCharges
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 5495bc28-187c-47fd-a042-bae644610fc9
+		summarizeBy: sum
+		sourceColumn: TotalCharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column Churn
+		dataType: string
+		lineageTag: 8cad0e04-cbda-42a4-a424-8608e571e423
+		summarizeBy: none
+		sourceColumn: Churn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customer = m
+		mode: import
+		source =
+				let
+				    Source = Stg_TelcoChurn_Clean,
+				    #"Add Num Addons" = Table.AddColumn(
+				        Source, "Num_Addons",
+				        each List.Count(List.Select(
+				            {[OnlineSecurity], [OnlineBackup], [DeviceProtection],
+				             [TechSupport], [StreamingTV], [StreamingMovies]},
+				            each _ = "Yes"
+				        )),
+				        Int64.Type
+				    ),
+				    #"Add Tenure Bucket" = Table.AddColumn(
+				        #"Add Num Addons", "Tenure_Bucket",
+				        each if [Tenure] <= 12 then "0-12 months"
+				        else if [Tenure] <= 24 then "13-24 months"
+				        else if [Tenure] <= 48 then "25-48 months"
+				        else "49-72 months",
+				        type text
+				    ),
+				    #"Add Tenure Bucket Sort" = Table.AddColumn(
+				        #"Add Tenure Bucket", "Tenure_Bucket_Sort",
+				        each if [Tenure] <= 12 then 1 else if [Tenure] <= 24 then 2 else if [Tenure] <= 48 then 3 else 4,
+				        Int64.Type
+				    ),
+				    // cortes = cuartiles de MonthlyCharges (35.5 / 70.35 / 89.85), redondeados
+				    #"Add Charge Bucket" = Table.AddColumn(
+				        #"Add Tenure Bucket Sort", "Charge_Bucket",
+				        each if [MonthlyCharges] <= 35 then "Up to $35"
+				        else if [MonthlyCharges] <= 70 then "$35-$70"
+				        else if [MonthlyCharges] <= 90 then "$70-$90"
+				        else "Over $90",
+				        type text
+				    ),
+				    #"Add Charge Bucket Sort" = Table.AddColumn(
+				        #"Add Charge Bucket", "Charge_Bucket_Sort",
+				        each if [MonthlyCharges] <= 35 then 1 else if [MonthlyCharges] <= 70 then 2 else if [MonthlyCharges] <= 90 then 3 else 4,
+				        Int64.Type
+				    ),
+				    #"Add Contract Sort" = Table.AddColumn(
+				        #"Add Charge Bucket Sort", "Contract_Sort",
+				        each if [Contract] = "Month-to-month" then 1 else if [Contract] = "One year" then 2 else 3,
+				        Int64.Type
+				    ),
+				    #"Add Payment Type" = Table.AddColumn(
+				        #"Add Contract Sort", "Payment_Type",
+				        each if Text.Contains([PaymentMethod], "(automatic)") then "Automatic" else "Manual",
+				        type text
+				    ),
+				    #"Select Customer Columns" = Table.SelectColumns(
+				        #"Add Payment Type",
+				        {
+				            "CustomerID", "Gender", "SeniorCitizen", "Partner", "Dependents",
+				            "Tenure", "Tenure_Bucket", "Tenure_Bucket_Sort",
+				            "PhoneService", "InternetService", "Num_Addons",
+				            "Contract", "Contract_Sort", "PaperlessBilling", "PaymentMethod", "Payment_Type",
+				            "MonthlyCharges", "Charge_Bucket", "Charge_Bucket_Sort", "TotalCharges",
+				            "Churn"
+				        }
+				    )
+				in
+				    #"Select Customer Columns"
+
+	annotation PBI_ResultType = Table

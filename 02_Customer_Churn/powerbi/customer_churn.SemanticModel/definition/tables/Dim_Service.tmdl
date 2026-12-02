@@ -1,0 +1,51 @@
+table Dim_Service
+	lineageTag: 0fc8dba6-d3a4-4678-9db7-afe72c236162
+
+	column ServiceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c31ae6d2-5cdd-4501-b3fe-5bf0b051450a
+		summarizeBy: none
+		sourceColumn: ServiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service_Name
+		dataType: string
+		lineageTag: f06a17db-e584-45c2-8b3d-b4f6df05f273
+		summarizeBy: none
+		sourceColumn: Service_Name
+		sortByColumn: ServiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service_Group
+		dataType: string
+		lineageTag: eebb4844-6ffb-404a-9c8f-6575c3c12dd0
+		summarizeBy: none
+		sourceColumn: Service_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Service = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [ServiceID = Int64.Type, Service_Name = text, Service_Group = text],
+				        {
+				            {1, "Phone service",     "Phone"},
+				            {2, "Multiple lines",    "Phone"},
+				            {3, "Online security",   "Protection & support"},
+				            {4, "Online backup",     "Protection & support"},
+				            {5, "Device protection", "Protection & support"},
+				            {6, "Tech support",      "Protection & support"},
+				            {7, "Streaming TV",      "Streaming"},
+				            {8, "Streaming movies",  "Streaming"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

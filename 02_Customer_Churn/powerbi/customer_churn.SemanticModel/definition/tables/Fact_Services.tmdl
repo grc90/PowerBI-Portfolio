@@ -1,0 +1,64 @@
+table Fact_Services
+	lineageTag: bf136e58-794e-46e0-887a-e94d45d35296
+
+	column CustomerID
+		dataType: string
+		isHidden
+		lineageTag: 6c7ec0c9-6c44-4347-9239-24ec1b838f70
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2cda4eb-e968-48d4-a51c-c5fa10e713ea
+		summarizeBy: none
+		sourceColumn: ServiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 0fb0bd50-570c-44e2-a183-c0a0fdf431a8
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Services = m
+		mode: import
+		source =
+				let
+				    Source = Stg_TelcoChurn_Clean,
+				    ServiceMap = [
+				        PhoneService = 1, MultipleLines = 2, OnlineSecurity = 3, OnlineBackup = 4,
+				        DeviceProtection = 5, TechSupport = 6, StreamingTV = 7, StreamingMovies = 8
+				    ],
+				    #"Select Service Columns" = Table.SelectColumns(
+				        Source,
+				        {"CustomerID", "PhoneService", "MultipleLines", "OnlineSecurity", "OnlineBackup",
+				         "DeviceProtection", "TechSupport", "StreamingTV", "StreamingMovies"}
+				    ),
+				    #"Unpivot Services" = Table.UnpivotOtherColumns(
+				        #"Select Service Columns", {"CustomerID"}, "Service_Code", "Status_Raw"
+				    ),
+				    #"Map ServiceID" = Table.AddColumn(
+				        #"Unpivot Services", "ServiceID",
+				        each Record.Field(ServiceMap, [Service_Code]),
+				        Int64.Type
+				    ),
+				    #"Normalize Status" = Table.AddColumn(
+				        #"Map ServiceID", "Status",
+				        each if [Status_Raw] = "Yes" or [Status_Raw] = "No" then [Status_Raw] else "Not eligible",
+				        type text
+				    ),
+				    #"Select Final Columns" = Table.SelectColumns(
+				        #"Normalize Status", {"CustomerID", "ServiceID", "Status"}
+				    )
+				in
+				    #"Select Final Columns"
+
+	annotation PBI_ResultType = Table

@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Field-by-field reference for the raw dataset (`data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`, 7,043 rows × 21 columns, one row per customer). The cleaning decisions are in [`03_data_quality.md`](03_data_quality.md). The model tables will be documented here once the data model is built.
+Field-by-field reference for the raw dataset (`data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`, 7,043 rows × 21 columns, one row per customer). The cleaning decisions are in [`03_data_quality.md`](03_data_quality.md). The model tables (`Dim_Customer`, `Fact_Services`, `Dim_Service`) and their derived columns are documented in [`05_data_model.md`](05_data_model.md).
 
 ## Raw columns
 
