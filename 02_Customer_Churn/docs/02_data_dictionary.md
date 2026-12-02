@@ -1,6 +1,6 @@
 # Data Dictionary
 
-Field-by-field reference for the raw dataset (`data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`, 7,043 rows × 21 columns, one row per customer). The cleaning decisions are in [`03_data_quality.md`](03_data_quality.md). The model tables (`Dim_Customer`, `Fact_Services`, `Dim_Service`) and their derived columns are documented in [`05_data_model.md`](05_data_model.md).
+Field-by-field reference for the raw dataset (`data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv`, 7,043 rows × 21 columns, one row per customer). Cleaning decisions are in [`03_data_quality.md`](03_data_quality.md). The model tables (`Dim_Customer`, `Fact_Services`, `Dim_Service`) and their derived columns are in [`05_data_model.md`](05_data_model.md).
 
 ## Raw columns
 
@@ -30,6 +30,6 @@ Field-by-field reference for the raw dataset (`data/raw/WA_Fn-UseC_-Telco-Custom
 
 ## Notes
 
-- The `No internet service` value repeats the information in `InternetService = No` across all six add-on columns, and `No phone service` repeats `PhoneService = No` in `MultipleLines`. The counts match exactly (1,526 and 682).
-- `TotalCharges` is consistent with `MonthlyCharges × tenure`: no row deviates by more than 50%, so the field looks reliable apart from the 11 blanks.
-- All monetary values are in an unspecified currency, assumed USD.
+- `No internet service` in the six add-on columns just repeats `InternetService = No`, and `No phone service` in `MultipleLines` repeats `PhoneService = No`. The counts match exactly (1,526 and 682), so it's the same information stored twice, not missing data.
+- `TotalCharges` lines up with `MonthlyCharges × tenure`: no row is more than 50% off. Apart from the 11 blanks, I'd trust this field.
+- The currency isn't stated anywhere. I assume USD.

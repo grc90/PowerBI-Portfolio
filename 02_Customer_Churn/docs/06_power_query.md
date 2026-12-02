@@ -1,6 +1,6 @@
 # Power Query Pipeline
 
-Same two-layer structure as Maven Market: a staging layer where all the data quality fixes live, and a model layer that reads from staging and shapes the tables. Every query below is complete M code. The PBIP in [`powerbi/`](../powerbi/) already contains exactly this code, the relationships, the sort-by columns and the measures from [`07_dax_measures.md`](07_dax_measures.md), so opening `customer_churn.pbip` and refreshing is enough. The steps are kept here so the model can be rebuilt by hand and every decision is visible.
+Same two-layer structure as in Maven Marketing: a staging layer that holds every data quality fix, and a model layer that reads from staging and shapes the tables. Every query below is complete M code. The PBIP in [`powerbi/`](../powerbi/) already contains exactly this code, plus the relationships, the sort-by columns and the measures from [`07_dax_measures.md`](07_dax_measures.md), so opening `customer_churn.pbip` and refreshing is enough. I keep the steps written out here anyway, so the model can be rebuilt by hand and every decision is visible.
 
 ## Architecture
 
@@ -19,14 +19,16 @@ MODEL LAYER (load enabled)
   _Measures                ← empty table for measures
 ```
 
-## Two things that changed from the first project
+## What I did differently this time
 
-- **The file path is a parameter.** In Maven Market the Excel path was hardcoded in the source query, so anyone who cloned the repo had to find and edit it. Here it lives in `RawDataPath`, which you change once in *Manage Parameters*.
-- **Types are set with an explicit `en-US` culture.** The model's locale is `es-ES`, where the decimal separator is a comma. The CSV uses a dot. A plain type change would read `29.85` as `2985`. Passing `"en-US"` to `Table.TransformColumnTypes` makes the conversion independent of the machine's regional settings.
+Two things from the first project bothered me enough to change them.
+
+- **The file path is a parameter.** In Maven Marketing the Excel path was hardcoded in the source query, so anyone cloning the repo had to dig it out and edit it. Here it lives in `RawDataPath`, which you change once in *Manage Parameters*.
+- **Types are set with an explicit `en-US` culture.** My Power BI runs in `es-ES`, where the decimal separator is a comma. The CSV uses a dot. A plain type change reads `29.85` as `2985`, with no error to warn you. Passing `"en-US"` to `Table.TransformColumnTypes` makes the conversion work the same on any machine, whatever its regional settings.
 
 ## Query 0 — `RawDataPath` (parameter)
 
-If you cloned the repo somewhere else, change its value in *Transform data → Manage Parameters* before refreshing. Its M:
+If you cloned the repo somewhere else, change this value in *Transform data → Manage Parameters* before refreshing. Its M:
 
 ```m
 "C:\Users\grc90_ma6gnj\OneDrive\Documents\GitHub\PowerBI-Portfolio\02_Customer_Churn\data\raw\WA_Fn-UseC_-Telco-Customer-Churn.csv" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
@@ -34,7 +36,7 @@ If you cloned the repo somewhere else, change its value in *Transform data → M
 
 ## Query 1 — `Src_TelcoChurn`
 
-**Load disabled.** Raw import with headers promoted. Every column stays as text: no automatic type detection, so nothing is converted with the wrong culture before the staging layer sees it.
+**Load disabled.** Raw import with headers promoted. Every column stays as text. With automatic type detection off, nothing gets converted with the wrong culture before the staging layer sees it.
 
 ```m
 let
@@ -49,7 +51,7 @@ in
 
 ## Query 2 — `Stg_TelcoChurn_Clean`
 
-**Load disabled.** Applies every fix from [`03_data_quality.md`](03_data_quality.md) and sets final types.
+**Load disabled.** Applies every fix from [`03_data_quality.md`](03_data_quality.md) and sets the final types.
 
 ```m
 let
@@ -89,12 +91,12 @@ in
 
 | Step | Purpose |
 |---|---|
-| `Fill Blank TotalCharges` | The 11 `" "` values become `"0"` (new customers, not yet billed). Done while the column is still text, so the type change afterwards never sees a blank |
+| `Fill Blank TotalCharges` | The 11 `" "` values become `"0"` (new customers, not billed yet). Done while the column is still text, so the type change that follows never sees a blank |
 | `Recode SeniorCitizen` | `"1"`/`"0"` → `"Yes"`/`"No"`, like every other flag |
 | `Rename Columns` | Consistent PascalCase for the three lowercase headers |
 | `Set Column Types` | Explicit type for every column, with `en-US` culture |
 
-**Check after this step:** 7,043 rows; `TotalCharges` has no errors and no nulls; the column profile shows `MonthlyCharges` between 18.25 and 118.75 (if you see 1,825 or 11,875, the culture argument is missing).
+**Check after this step:** 7,043 rows; `TotalCharges` has no errors and no nulls; the column profile shows `MonthlyCharges` between 18.25 and 118.75. If you see 1,825 or 11,875, the culture argument is missing.
 
 ## Query 3 — `Dim_Customer`
 
@@ -162,7 +164,7 @@ in
     #"Select Customer Columns"
 ```
 
-`Num_Addons` is computed before the column selection because it needs the six add-on columns, which don't stay in this table. No null checks are needed in the buckets: `Tenure` and `MonthlyCharges` have no nulls after staging.
+`Num_Addons` is calculated before the column selection, because it needs the six add-on columns and those don't stay in this table. The buckets don't need null checks: `Tenure` and `MonthlyCharges` have no nulls after staging. (In the first project, forgetting the null check would have mislabeled customers, so I did check.)
 
 **Check:** 7,043 rows. Bucket counts: tenure 2,186 / 1,024 / 1,594 / 2,239; charges 1,735 / 1,725 / 1,844 / 1,739; Payment_Type 3,066 Automatic / 3,977 Manual.
 
@@ -200,9 +202,9 @@ in
     #"Select Final Columns"
 ```
 
-The service-to-ID mapping is a record lookup instead of a chain of eight `if` branches: shorter, and an unknown column name fails loudly with an error instead of falling through to a default.
+I mapped services to IDs with a record lookup instead of a chain of eight `if` branches. It's shorter, and an unknown column name throws an error right away instead of quietly falling through to a default. I'd much rather the query break than return a wrong number.
 
-**Check:** 56,344 rows (= 7,043 × 8). Status counts: Yes 23,685 · No 22,821 · Not eligible 9,838 (= 1,526 × 6 + 682). Rows with `ServiceID = 3` and `Status = "Yes"`: 2,019 (matches raw `OnlineSecurity = Yes`).
+**Check:** 56,344 rows (= 7,043 × 8). Status counts: Yes 23,685 · No 22,821 · Not eligible 9,838 (= 1,526 × 6 + 682). Rows with `ServiceID = 3` and `Status = "Yes"`: 2,019, which matches raw `OnlineSecurity = Yes`.
 
 ## Query 5 — `Dim_Service`
 
@@ -225,7 +227,7 @@ in
     Source
 ```
 
-Written as an inline `#table` rather than with *Enter Data*, so the content is readable in the code and in git.
+Written as an inline `#table` instead of with *Enter Data*, so the contents can be read in the code and in git. *Enter Data* stores the table as compressed text that nobody can review.
 
 ## Query 6 — `_Measures`
 
@@ -236,7 +238,7 @@ in
     Source
 ```
 
-Hide the `Placeholder` column after the first measure is added.
+Hide the `Placeholder` column once the first measure is added.
 
 ## After Close & Apply
 
@@ -248,5 +250,5 @@ Hide the `Placeholder` column after the first measure is added.
    | `Dim_Service` | `ServiceID` | `Fact_Services` | `ServiceID` |
 
 2. **Sort by column:** `Tenure_Bucket` by `Tenure_Bucket_Sort`, `Charge_Bucket` by `Charge_Bucket_Sort`, `Contract` by `Contract_Sort`, `Service_Name` by `ServiceID`. Hide the sort columns and the foreign keys in the fact.
-3. **Turn off Auto date/time** (File → Options → Current file → Data load). There are no dates, but it avoids hidden tables if a date column is ever added.
+3. **Turn off Auto date/time** (File → Options → Current file → Data load). There are no dates now, but this prevents hidden date tables if a date column is ever added.
 4. **Save as PBIP** in `powerbi/` (File → Save as → Power BI project), named `customer_churn.pbip`.

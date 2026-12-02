@@ -1,12 +1,12 @@
 # Data Model
 
-The raw data is one flat table (7,043 rows × 21 columns). Most of it is already at the right grain (one row per customer), so it stays as a customer dimension. The one part that doesn't fit is the block of eight Yes/No service columns, which I unpivoted into a fact table.
+The raw data is one flat table (7,043 rows × 21 columns). Unlike the first project, most of it is already at the right grain (one row per customer), so it stays as a customer dimension. The one part that doesn't fit is the block of eight Yes/No service columns, which I unpivoted into a fact table.
 
 ## Why not keep it completely flat?
 
-Page 3 asks the same question eight times: *do customers who have this service churn less than those who don't?* In wide format, that means eight separate visuals or eight pairs of measures. In long format, one measure sliced by service and status answers it in a single chart, and the same chart works with any other filter.
+Page 3 asks the same question eight times: *do customers who have this service churn less than those who don't?* In wide format, that means eight separate visuals or eight pairs of measures. In long format, a single measure sliced by service and status answers it in one chart, and that chart works with every other filter.
 
-The rest of the columns (contract, payment, demographics, tenure, charges) are one value per customer, so splitting them into separate dimensions would add joins without answering anything new.
+The other columns (contract, payment, demographics, tenure, charges) hold one value per customer. Splitting them into their own dimensions would add joins without answering anything new, so I didn't. A star schema here would have looked more impressive and been harder to use.
 
 ## Model diagram
 
@@ -29,7 +29,7 @@ _Measures (measure table, no relationships)
 
 Both relationships are one-to-many and single-direction (Dim → Fact). No bidirectional filtering.
 
-There's no date table: the dataset has no dates at all (see the note on scope in the brief).
+There's no date table, because the dataset has no dates at all (see the note on scope in the brief).
 
 ## Tables
 
@@ -47,7 +47,7 @@ One row per customer, with every attribute used for segmentation plus the churn 
 | `Tenure_Bucket` | Text | 0-12, 13-24, 25-48, 49-72 months |
 | `PhoneService` | Text | Yes/No. Also in `Fact_Services`; kept here because it decides eligibility for `MultipleLines` |
 | `InternetService` | Text | DSL, Fiber optic, No |
-| `Num_Addons` | Integer | Count of the 6 internet add-ons the customer has (0–6) |
+| `Num_Addons` | Integer | How many of the 6 internet add-ons the customer has (0–6) |
 | `Contract` | Text | Month-to-month, One year, Two year |
 | `PaperlessBilling` | Text | Yes/No |
 | `PaymentMethod` | Text | 4 methods |
@@ -68,7 +68,7 @@ Unpivoted from the 8 service columns. One row per customer × service.
 | `ServiceID` | Integer (FK → Dim_Service) | 1–8 |
 | `Status` | Text | Yes, No, Not eligible |
 
-`Not eligible` replaces both `No internet service` and `No phone service`. For a given service only one of them can apply, so they mean the same thing: the customer couldn't buy it.
+`Not eligible` replaces both `No internet service` and `No phone service`. Only one of them can apply to a given service, and they mean the same thing: the customer couldn't have bought it.
 
 ### `Dim_Service`
 
@@ -83,18 +83,18 @@ Unpivoted from the 8 service columns. One row per customer × service.
 | 7 | Streaming TV | Streaming |
 | 8 | Streaming movies | Streaming |
 
-`Service_Group` lets Page 3 compare protection/support services against streaming without listing services by hand in DAX.
+`Service_Group` lets Page 3 compare protection and support against streaming without listing services by hand in DAX.
 
 ### `_Measures`
 
-An empty table that holds every measure, so the Fields pane stays tidy. Same approach as Maven Market.
+An empty table that holds every measure, so the Fields pane stays tidy. Same approach as in Maven Marketing.
 
 ## Design decisions
 
-- **`InternetService` stays in `Dim_Customer`, not in `Fact_Services`.** It isn't a Yes/No service; it's a type with three values (DSL, Fiber optic, No) and it's also what decides whether the six add-ons are available. Putting it in the fact would mix two different kinds of status in one column.
-- **`Not eligible` is a separate status, not folded into `No`.** Customers without internet can't buy online security. If they counted as "No", the add-on comparison would mix low-churn non-internet customers (7.4%) into the "doesn't have it" group and make the add-ons look less protective than they are.
-- **Integer `ServiceID` as the key.** Same reasoning as the campaign key in Maven Market: faster relationships, and service names can be renamed in `Dim_Service` without touching the fact.
-- **Buckets are built in Power Query, not in DAX.** The definition of a bucket is a modeling decision and should live in one place.
+- **`InternetService` stays in `Dim_Customer`, not in `Fact_Services`.** It isn't a Yes/No service. It's a type with three values (DSL, Fiber optic, No), and it's also what decides whether the six add-ons are available at all. Putting it in the fact would mix two different kinds of status in one column.
+- **`Not eligible` is its own status, not folded into `No`.** This is the decision I'd defend hardest. Customers without internet can't buy online security. If they counted as "No", the comparison would push low-churn non-internet customers (7.4%) into the "doesn't have it" group and make the add-ons look less protective than they really are.
+- **Integer `ServiceID` as the key.** Same reasoning as the campaign key in Maven Marketing: faster relationships, and a service can be renamed in `Dim_Service` without touching the fact.
+- **Buckets are built in Power Query, not in DAX.** How a bucket is defined is a modeling decision, and it should live in one place.
 - **Bucket thresholds come from the data.** `Charge_Bucket` uses the quartiles of `MonthlyCharges` ($35.50, $70.35, $89.85), rounded to $35 / $70 / $90 so the labels read naturally. `Tenure_Bucket` uses yearly cut-offs for the first two years, where churn concentrates, and wider bands after that.
-- **`Payment_Type` groups the four payment methods into Automatic vs Manual.** It's the question behind the electronic check pattern: does churn follow the specific method or the fact that the customer has to pay by hand every month?
-- **The service filter doesn't flow back to customers.** Relationships are single-direction, so a `Fact_Services` filter (e.g. "has tech support") doesn't filter `Dim_Customer`. That's intentional: service-level questions are answered with the service measures in `07_dax_measures.md`, which already count churn through the dimension. It keeps the model free of bidirectional relationships and the ambiguity they bring.
+- **`Payment_Type` groups the four payment methods into Automatic vs Manual.** It tests a specific question behind the electronic check pattern: does churn follow that particular method, or the fact that the customer has to pay by hand every month? (Spoiler: it's the method. See the conclusions.)
+- **The service filter doesn't flow back to customers.** Relationships are single-direction, so filtering `Fact_Services` (e.g. "has tech support") doesn't filter `Dim_Customer`. That's on purpose. Service-level questions are answered with the service measures in [`07_dax_measures.md`](07_dax_measures.md), which already count churn through the dimension. That keeps the model free of bidirectional relationships and the ambiguity they bring.
