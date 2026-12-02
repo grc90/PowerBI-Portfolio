@@ -109,7 +109,8 @@ Conclusiones completas en [`docs/09_conclusions.md`](./01_Maven_Market/docs/09_c
 
 Conclusiones completas en [`docs/09_conclusions.md`](./02_Customer_Churn/docs/09_conclusions.md) y limitaciones en [`docs/08_limitations.md`](./02_Customer_Churn/docs/08_limitations.md).
 
-- **Cómo visualizarlo:** Ver las capturas en [`02_Customer_Churn/images/`](./02_Customer_Churn/images/) o abrir `02_Customer_Churn/powerbi/customer_churn.pbix` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/). Detalle completo en el [README del proyecto](./02_Customer_Churn/README.md).
+- **Herramientas:** Power BI (Power Query, modelado, DAX, diseño de reportes), formato PBIP (modelo en TMDL + reporte en PBIR, versionable en git).
+- **Cómo visualizarlo:** Ver las capturas en [`02_Customer_Churn/images/`](./02_Customer_Churn/images/) o abrir `02_Customer_Churn/powerbi/customer_churn.pbip` (o el `.pbix`) con [Power BI Desktop](https://powerbi.microsoft.com/desktop/). Detalle completo en el [README del proyecto](./02_Customer_Churn/README.md).
 
 ## Próximos proyectos / Upcoming projects
 
