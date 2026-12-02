@@ -3,9 +3,9 @@
   "name": "648cf0214d0a41f0bfee",
   "position": {
     "x": 632,
-    "y": 400,
+    "y": 350,
     "z": 7000,
-    "height": 304,
+    "height": 354,
     "width": 632,
     "tabOrder": 7000
   },
@@ -65,7 +65,8 @@
               },
               "queryRef": "Dim_Customer.PaperlessBilling",
               "nativeQueryRef": "PaperlessBilling",
-              "active": true
+              "active": true,
+              "displayName": "Paperless billing"
             }
           ]
         }

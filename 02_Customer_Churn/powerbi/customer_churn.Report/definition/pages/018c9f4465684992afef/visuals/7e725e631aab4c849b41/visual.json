@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.SeniorCitizen",
               "nativeQueryRef": "SeniorCitizen",
-              "active": true
+              "active": true,
+              "displayName": "Senior citizen"
             }
           ]
         },

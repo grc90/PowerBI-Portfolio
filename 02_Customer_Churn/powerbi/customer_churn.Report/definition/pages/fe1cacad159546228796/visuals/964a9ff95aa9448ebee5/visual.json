@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Avg Tenure",
-              "nativeQueryRef": "Avg Tenure"
+              "nativeQueryRef": "Avg Tenure",
+              "displayName": "Avg tenure (months)"
             }
           ]
         }
@@ -68,6 +69,20 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Avg Tenure"
           }
         }
       ],

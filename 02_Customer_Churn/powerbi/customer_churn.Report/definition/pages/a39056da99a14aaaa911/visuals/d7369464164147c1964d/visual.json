@@ -3,9 +3,9 @@
   "name": "d7369464164147c1964d",
   "position": {
     "x": 672,
-    "y": 400,
+    "y": 480,
     "z": 6000,
-    "height": 304,
+    "height": 224,
     "width": 592,
     "tabOrder": 6000
   },
@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.InternetService",
               "nativeQueryRef": "InternetService",
-              "active": true
+              "active": true,
+              "displayName": "Internet service"
             }
           ]
         },
@@ -78,7 +79,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -150,7 +151,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             },
@@ -170,7 +171,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -206,6 +207,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Churn rate by internet service and contract'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }

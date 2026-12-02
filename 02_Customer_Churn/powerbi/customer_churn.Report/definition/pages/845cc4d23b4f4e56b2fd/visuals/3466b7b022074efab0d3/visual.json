@@ -3,9 +3,9 @@
   "name": "3466b7b022074efab0d3",
   "position": {
     "x": 16,
-    "y": 400,
+    "y": 350,
     "z": 6000,
-    "height": 304,
+    "height": 354,
     "width": 600,
     "tabOrder": 6000
   },
@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.PaymentMethod",
               "nativeQueryRef": "PaymentMethod",
-              "active": true
+              "active": true,
+              "displayName": "Payment method"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "_Measures.Customer Count",
-              "nativeQueryRef": "Customer Count"
+              "nativeQueryRef": "Customer Count",
+              "displayName": "Customers"
             }
           ]
         },

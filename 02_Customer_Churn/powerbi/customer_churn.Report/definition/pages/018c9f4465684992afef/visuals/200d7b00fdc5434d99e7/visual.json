@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.Tenure_Bucket",
               "nativeQueryRef": "Tenure_Bucket",
-              "active": true
+              "active": true,
+              "displayName": "Tenure"
             }
           ]
         },

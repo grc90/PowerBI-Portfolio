@@ -6,7 +6,7 @@
     "y": 430,
     "z": 8000,
     "height": 274,
-    "width": 900,
+    "width": 640,
     "tabOrder": 8000
   },
   "visual": {
@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.Tenure_Bucket",
               "nativeQueryRef": "Tenure_Bucket",
-              "active": true
+              "active": true,
+              "displayName": "Tenure"
             }
           ]
         },
@@ -78,7 +79,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -150,7 +151,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             },
@@ -170,7 +171,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "15D"
                 }
               }
             }
@@ -206,6 +207,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Share of lost MRR by tenure and contract'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }

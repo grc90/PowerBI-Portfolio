@@ -29,7 +29,7 @@
               "queryRef": "Dim_Customer.InternetService",
               "nativeQueryRef": "InternetService",
               "active": true,
-              "displayName": "InternetService"
+              "displayName": "Internet service"
             }
           ]
         }

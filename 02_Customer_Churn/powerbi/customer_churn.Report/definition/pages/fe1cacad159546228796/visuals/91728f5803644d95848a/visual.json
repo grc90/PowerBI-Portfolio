@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Churned Customers",
-              "nativeQueryRef": "Churned Customers"
+              "nativeQueryRef": "Churned Customers",
+              "displayName": "Churned"
             }
           ]
         }
@@ -260,7 +261,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Total Spend"
+            "metadata": "_Measures.Churned Customers"
           }
         }
       ],

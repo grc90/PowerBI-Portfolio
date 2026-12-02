@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5814017cb5ae4f06a74e",
   "position": {
-    "x": 932,
+    "x": 672,
     "y": 430,
     "z": 9000,
     "height": 274,
-    "width": 332,
+    "width": 592,
     "tabOrder": 9000
   },
   "visual": {
@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.Churn",
               "nativeQueryRef": "Churn",
-              "active": true
+              "active": true,
+              "displayName": "Churned"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "_Measures.Avg Tenure",
-              "nativeQueryRef": "Avg Tenure"
+              "nativeQueryRef": "Avg Tenure",
+              "displayName": "Avg tenure (months)"
             }
           ]
         }

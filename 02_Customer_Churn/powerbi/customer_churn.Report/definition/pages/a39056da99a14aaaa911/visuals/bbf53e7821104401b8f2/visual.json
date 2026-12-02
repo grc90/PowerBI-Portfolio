@@ -5,7 +5,7 @@
     "x": 672,
     "y": 84,
     "z": 5000,
-    "height": 300,
+    "height": 380,
     "width": 592,
     "tabOrder": 5000
   },
@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Customer.Num_Addons",
               "nativeQueryRef": "Num_Addons",
-              "active": true
+              "active": true,
+              "displayName": "Add-ons"
             }
           ]
         },

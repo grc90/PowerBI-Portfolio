@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Service.Service_Name",
               "nativeQueryRef": "Service_Name",
-              "active": true
+              "active": true,
+              "displayName": "Service"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "_Measures.Service Churn Rate",
-              "nativeQueryRef": "Service Churn Rate"
+              "nativeQueryRef": "Service Churn Rate",
+              "displayName": "Churn rate"
             }
           ]
         },
@@ -65,7 +67,8 @@
               },
               "queryRef": "Fact_Services.Status",
               "nativeQueryRef": "Status",
-              "active": true
+              "active": true,
+              "displayName": "Has service"
             }
           ]
         }

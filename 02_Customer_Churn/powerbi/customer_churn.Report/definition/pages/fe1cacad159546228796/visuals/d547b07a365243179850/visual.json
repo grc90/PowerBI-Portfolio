@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Customer Count",
-              "nativeQueryRef": "Customer Count"
+              "nativeQueryRef": "Customer Count",
+              "displayName": "Customers"
             }
           ]
         }
