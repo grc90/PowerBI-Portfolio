@@ -13,22 +13,22 @@ Portfolio de proyectos de análisis de datos y Business Intelligence, centrado e
 
 ## Estado del portfolio / Portfolio status
 
-**ES** — El primer proyecto (Maven Market) está completo: pipeline de Power Query, modelo estrella, medidas DAX y un reporte de 4 páginas, todo versionado en formato PBIP y documentado. El segundo (Customer Churn) también está completo, con la misma estructura. Los otros dos son carpetas reservadas sin contenido aún.
+**ES** — El primer proyecto (Maven Marketing) está completo: pipeline de Power Query, modelo estrella, medidas DAX y un reporte de 4 páginas, todo versionado en formato PBIP y documentado. El segundo (Customer Churn) también está completo, con la misma estructura. Los otros dos son carpetas reservadas sin contenido aún.
 
-**EN** — The first project (Maven Market) is complete: Power Query pipeline, star schema model, DAX measures, and a 4-page report, all versioned in PBIP format and documented. The second (Customer Churn) is complete too, with the same structure. The other two are placeholder folders with no content yet.
+**EN** — The first project (Maven Marketing) is complete: Power Query pipeline, star schema model, DAX measures, and a 4-page report, all versioned in PBIP format and documented. The second (Customer Churn) is complete too, with the same structure. The other two are placeholder folders with no content yet.
 
 ## Proyectos / Projects
 
 | Proyecto | Carpeta | Estado | Notas |
 |---|---|---|---|
-| Maven Market | [`01_Maven_Market/`](./01_Maven_Market/) | ✅ Completo | Modelo estrella, medidas DAX y reporte de 4 páginas en PBIP, con documentación y conclusiones |
+| Maven Marketing | [`01_Maven_Market/`](./01_Maven_Market/) | ✅ Completo | Modelo estrella, medidas DAX y reporte de 4 páginas en PBIP, con documentación y conclusiones |
 | Customer Churn | [`02_Customer_Churn/`](./02_Customer_Churn/) | ✅ Completo | Dataset IBM Telco (7,043 clientes); modelo, medidas DAX y reporte de 4 páginas en PBIP, con documentación y conclusiones |
 | Supply Chain | [`03_Supply_Chain/`](./03_Supply_Chain/) | 📁 Reservado | Carpeta creada, sin contenido aún |
 | Marketing Analytics | [`04_Marketing_Analytics/`](./04_Marketing_Analytics/) | 📁 Reservado | Carpeta creada, sin contenido aún |
 
 ---
 
-## 01 — Maven Market
+## 01 — Maven Marketing
 
 ![Executive Summary](./01_Maven_Market/images/overview.png)
 
