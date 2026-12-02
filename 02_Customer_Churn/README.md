@@ -59,6 +59,13 @@ Valores sobre el total de la base (sin filtros):
 | % del MRR perdido | 30.50% |
 | Antigüedad promedio (se fueron vs se quedaron) | 18.0 vs 37.6 meses |
 
+## Capturas
+
+![Executive Summary](./images/01.executive-summary.png)
+![Contract & Billing](./images/02.contract-billing.png)
+![Services](./images/03.services.png)
+![Customer Profile & Tenure](./images/04.customer-profile-tenure.png)
+
 ## Hallazgos principales
 
 - Los contratos mes a mes concentran el 86.9% del MRR perdido; dentro de ellos, los clientes en su primer año (28% de la base) explican por sí solos el 49.1%.

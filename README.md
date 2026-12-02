@@ -73,6 +73,8 @@ Conclusiones completas en [`docs/09_conclusions.md`](./01_Maven_Market/docs/09_c
 
 ## 02 — Customer Churn
 
+![Executive Summary](./02_Customer_Churn/images/01.executive-summary.png)
+
 - **Objetivo:** Analizar 7,043 clientes de una operadora de telecomunicaciones para encontrar dónde se concentra el churn, cuánto ingreso mensual se pierde y qué segmentos priorizar para retención.
 - **Fuente / atribución:** Dataset **Telco Customer Churn** de IBM (datos de muestra ficticios), publicado en [Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) por *blastchar*.
 - **Dataset:** 7,043 clientes × 21 columnas: demografía, antigüedad, servicios, contrato, facturación, cargos y `Churn`.
@@ -107,7 +109,7 @@ Conclusiones completas en [`docs/09_conclusions.md`](./01_Maven_Market/docs/09_c
 
 Conclusiones completas en [`docs/09_conclusions.md`](./02_Customer_Churn/docs/09_conclusions.md) y limitaciones en [`docs/08_limitations.md`](./02_Customer_Churn/docs/08_limitations.md).
 
-- **Cómo visualizarlo:** Abrir `02_Customer_Churn/powerbi/customer_churn.pbip` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/). Detalle completo en el [README del proyecto](./02_Customer_Churn/README.md).
+- **Cómo visualizarlo:** Ver las capturas en [`02_Customer_Churn/images/`](./02_Customer_Churn/images/) o abrir `02_Customer_Churn/powerbi/customer_churn.pbip` con [Power BI Desktop](https://powerbi.microsoft.com/desktop/). Detalle completo en el [README del proyecto](./02_Customer_Churn/README.md).
 
 ## Próximos proyectos / Upcoming projects
 
